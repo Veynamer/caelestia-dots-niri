@@ -1,5 +1,5 @@
-/hypr/scheme/current.conf
-/hypr/scheme/current.lua
+/niri/__pycache__/
+/niri/scripts/__pycache__/
 
 /spicetify/config-xpui.ini
 /spicetify/Themes/caelestia/color.ini

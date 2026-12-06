@@ -3,12 +3,13 @@ fastfetch
 firefox
 fish
 foot
-hypr
+niri
 micro
 spicetify
 starship
 thunar
 uwsm
+xdg-desktop-portal
 vscode
 zed
 zen

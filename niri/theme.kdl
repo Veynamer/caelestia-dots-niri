@@ -1,0 +1,23 @@
+// Fallback palette. setup.py/theme.py write ../caelestia/niri-theme.kdl.
+layout {
+    background-color "#201f23"
+    border {
+        active-color "#c2c1ffe6"
+        inactive-color "#c8c5d111"
+        urgent-color "#ffb4ab"
+    }
+    shadow {
+        color "#59599210"
+    }
+    tab-indicator {
+        active-color "#c2c1ffd4"
+        inactive-color "#918f9ad4"
+        urgent-color "#ffb4ab"
+    }
+    insert-hint {
+        color "#c2c1ff80"
+    }
+}
+overview {
+    backdrop-color "#131317"
+}

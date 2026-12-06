@@ -1,32 +1,32 @@
-packages = ["caelestia-shell", "caelestia-cli"]
-post_install = [
-    "test -f ${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/scheme.json || caelestia scheme set -n caelestia",
-    "caelestia shell -d >/dev/null",
-]
-post_update = ["caelestia shell -r -d >/dev/null"]
+# Install the niri-capable shell build separately; do not replace it with upstream.
+packages = ["caelestia-cli"]
 
 # --- Core components ---
 
 [[components]]
-name = "hypr"
+name = "niri"
 default = true
 packages = [
-    "hyprland",
-    "xdg-desktop-portal-hyprland",
+    "niri",
+    "xwayland-satellite",
+    "xdg-desktop-portal",
+    "xdg-desktop-portal-gnome",
     "xdg-desktop-portal-gtk",
     "ttf-jetbrains-mono-nerd",
+    "python",
 ]
 post_install = [
-    "mkdir -p ${XDG_CONFIG_HOME:-$HOME/.config}/caelestia",
-    "hyprctl reload >/dev/null"
+    'python3 "${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/setup.py" && { test -f "${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/scheme.json" || caelestia scheme set -n caelestia; } && niri validate -c "${XDG_CONFIG_HOME:-$HOME/.config}/niri/config.kdl"',
 ]
 post_update = [
-    "mkdir -p ${XDG_CONFIG_HOME:-$HOME/.config}/caelestia",
-    "hyprctl reload >/dev/null"
+    'python3 "${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/setup.py" && niri validate -c "${XDG_CONFIG_HOME:-$HOME/.config}/niri/config.kdl"',
 ]
 [[components.entries]]
-src = "hypr"
-dest = "$XDG_CONFIG_HOME/hypr"
+src = "niri"
+dest = "$XDG_CONFIG_HOME/niri"
+[[components.entries]]
+src = "xdg-desktop-portal/niri-portals.conf"
+dest = "$XDG_CONFIG_HOME/xdg-desktop-portal/niri-portals.conf"
 
 [[components]]
 name = "fish"
@@ -149,7 +149,7 @@ packages = [
 [[components]]
 name = "clipboard"
 default = true
-packages = ["wl-clipboard", "cliphist"]
+packages = ["wl-clipboard", "cliphist", "fuzzel"]
 
 [[components]]
 name = "fonts"
@@ -168,13 +168,20 @@ packages = [
     "bat",
     "ripgrep",
     "ydotool",
-    "hyprpicker",
     "xdg-user-dirs",
 ]
 post_install = ["xdg-user-dirs-update"]
 
 
 # --- Optional components ---
+
+[[components]]
+name = "recording"
+packages = ["gpu-screen-recorder"]
+
+[[components]]
+name = "night-light"
+packages = ["gammastep", "geoclue"]
 
 [[components]]
 name = "spotify"

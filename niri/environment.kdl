@@ -1,0 +1,21 @@
+environment {
+    XDG_CURRENT_DESKTOP "niri"
+    XDG_SESSION_DESKTOP "niri"
+    XDG_SESSION_TYPE "wayland"
+    QT_QPA_PLATFORMTHEME "qtengine"
+    QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
+    QT_QPA_PLATFORM "wayland;xcb"
+    SDL_VIDEODRIVER "wayland,x11"
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+    _JAVA_AWT_WM_NONREPARENTING "1"
+    GDK_BACKEND null
+    QT_AUTO_SCREEN_SCALE_FACTOR null
+
+    // Leave backend selection to GTK: a global GDK_BACKEND breaks portals.
+    // niri starts xwayland-satellite on demand; never set DISPLAY here.
+}
+
+cursor {
+    xcursor-theme "sweet-cursors"
+    xcursor-size 24
+}

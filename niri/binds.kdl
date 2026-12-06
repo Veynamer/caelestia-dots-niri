@@ -1,0 +1,139 @@
+binds {
+    // niri 26.04 has no modifier-release binding; use Super+Space.
+    Super+Space repeat=false hotkey-overlay-title="Caelestia launcher" { spawn "qs" "-c" "caelestia" "ipc" "call" "drawers" "toggle" "launcher"; }
+    Super+O repeat=false hotkey-overlay-title="niri overview" { toggle-overview; }
+    Super+N repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "drawers" "toggle" "sidebar"; }
+    Super+K repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_showall" "press"; }
+    Super+I repeat=false hotkey-overlay-title="Caelestia Nexus" { spawn "qs" "-c" "caelestia" "ipc" "call" "nexus" "open"; }
+    Ctrl+Alt+Delete repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "drawers" "toggle" "session"; }
+    Ctrl+Alt+C repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_clearNotifs" "press"; }
+    Super+L repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "lock" "lock"; }
+    Super+Alt+L repeat=false allow-when-locked=true { spawn-sh "exec sh \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/restore-lock.sh\""; }
+    Super+Shift+L repeat=false { spawn "systemctl" "suspend-then-hibernate"; }
+    Ctrl+Super+Alt+R repeat=false { spawn "caelestia" "shell" "-r" "-d"; }
+    Ctrl+Super+Shift+R repeat=false { spawn "caelestia" "shell" "-k"; }
+    Super+Shift+Slash repeat=false { show-hotkey-overlay; }
+
+    // Applications.
+    Super+T repeat=false hotkey-overlay-title="Terminal" { spawn "foot"; }
+    Super+W repeat=false { spawn "firefox"; }
+    Super+C repeat=false { spawn "codium"; }
+    Super+E repeat=false { spawn "thunar"; }
+    Ctrl+Alt+V repeat=false { spawn "pwvucontrol"; }
+
+    // Window navigation and movement in niri's scrolling layout.
+    Super+Left { focus-column-left; }
+    Super+Right { focus-column-right; }
+    Super+Up { focus-window-up; }
+    Super+Down { focus-window-down; }
+    Super+Shift+Left { move-column-left; }
+    Super+Shift+Right { move-column-right; }
+    Super+Shift+Up { move-window-up; }
+    Super+Shift+Down { move-window-down; }
+    Super+Ctrl+Alt+Left { move-window-to-monitor-left; }
+    Super+Ctrl+Alt+Right { move-window-to-monitor-right; }
+    Super+Ctrl+Alt+Up { move-window-to-monitor-up; }
+    Super+Ctrl+Alt+Down { move-window-to-monitor-down; }
+    Alt+Tab repeat=false { focus-window-previous; }
+    Super+Comma repeat=false { toggle-column-tabbed-display; }
+    Super+U repeat=false { expel-window-from-column; }
+    Super+BracketLeft repeat=false { consume-or-expel-window-left; }
+    Super+BracketRight repeat=false { consume-or-expel-window-right; }
+    Super+Minus { set-window-width "-10%"; }
+    Super+Equal { set-window-width "+10%"; }
+    Super+Alt+Left { set-window-width "-10%"; }
+    Super+Alt+Right { set-window-width "+10%"; }
+    Super+Shift+Minus { set-window-height "-10%"; }
+    Super+Shift+Equal { set-window-height "+10%"; }
+    Super+Alt+Up { set-window-height "-10%"; }
+    Super+Alt+Down { set-window-height "+10%"; }
+    Ctrl+Super+Backslash repeat=false { center-window; }
+    Super+Backslash repeat=false { switch-preset-column-width; }
+    Super+F repeat=false { fullscreen-window; }
+    Super+Alt+F repeat=false { maximize-column; }
+    Super+Alt+Space repeat=false { toggle-window-floating; }
+    Super+Q repeat=false { close-window; }
+    Super+Escape allow-inhibiting=false repeat=false { toggle-keyboard-shortcuts-inhibit; }
+
+    Super+1 repeat=false { focus-workspace "1"; }
+    Super+2 repeat=false { focus-workspace "2"; }
+    Super+3 repeat=false { focus-workspace "3"; }
+    Super+4 repeat=false { focus-workspace "4"; }
+    Super+5 repeat=false { focus-workspace "5"; }
+    Super+6 repeat=false { focus-workspace "6"; }
+    Super+7 repeat=false { focus-workspace "7"; }
+    Super+8 repeat=false { focus-workspace "8"; }
+    Super+9 repeat=false { focus-workspace "9"; }
+    Super+0 repeat=false { focus-workspace "10"; }
+    Super+Alt+1 repeat=false { move-window-to-workspace "1"; }
+    Super+Alt+2 repeat=false { move-window-to-workspace "2"; }
+    Super+Alt+3 repeat=false { move-window-to-workspace "3"; }
+    Super+Alt+4 repeat=false { move-window-to-workspace "4"; }
+    Super+Alt+5 repeat=false { move-window-to-workspace "5"; }
+    Super+Alt+6 repeat=false { move-window-to-workspace "6"; }
+    Super+Alt+7 repeat=false { move-window-to-workspace "7"; }
+    Super+Alt+8 repeat=false { move-window-to-workspace "8"; }
+    Super+Alt+9 repeat=false { move-window-to-workspace "9"; }
+    Super+Alt+0 repeat=false { move-window-to-workspace "10"; }
+    Super+Shift+1 repeat=false { move-window-to-workspace "1" focus=false; }
+    Super+Shift+2 repeat=false { move-window-to-workspace "2" focus=false; }
+    Super+Shift+3 repeat=false { move-window-to-workspace "3" focus=false; }
+    Super+Shift+4 repeat=false { move-window-to-workspace "4" focus=false; }
+    Super+Shift+5 repeat=false { move-window-to-workspace "5" focus=false; }
+    Super+Shift+6 repeat=false { move-window-to-workspace "6" focus=false; }
+    Super+Shift+7 repeat=false { move-window-to-workspace "7" focus=false; }
+    Super+Shift+8 repeat=false { move-window-to-workspace "8" focus=false; }
+    Super+Shift+9 repeat=false { move-window-to-workspace "9" focus=false; }
+    Super+Shift+0 repeat=false { move-window-to-workspace "10" focus=false; }
+    Super+Page_Down { focus-workspace-down; }
+    Super+Page_Up { focus-workspace-up; }
+    Ctrl+Super+Right { focus-workspace-down; }
+    Ctrl+Super+Left { focus-workspace-up; }
+    Super+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Super+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Super+Alt+Page_Down { move-window-to-workspace-down; }
+    Super+Alt+Page_Up { move-window-to-workspace-up; }
+    Ctrl+Super+Shift+Right { move-window-to-workspace-down; }
+    Ctrl+Super+Shift+Left { move-window-to-workspace-up; }
+    Super+Alt+WheelScrollDown cooldown-ms=150 { move-window-to-workspace-down; }
+    Super+Alt+WheelScrollUp cooldown-ms=150 { move-window-to-workspace-up; }
+    Super+S repeat=false { focus-workspace "special"; }
+    Super+Alt+S repeat=false { move-window-to-workspace "special"; }
+    Ctrl+Super+Shift+Up repeat=false { move-window-to-workspace "special"; }
+    Ctrl+Super+Shift+Down repeat=false { move-window-to-workspace "1"; }
+    Ctrl+Shift+Escape repeat=false { spawn-sh "exec python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/workspace.py\" sysmon"; }
+    Super+M repeat=false { focus-workspace "music"; }
+    Super+D repeat=false { focus-workspace "communication"; }
+    Super+R repeat=false { focus-workspace "todo"; }
+
+    // Native screenshots work without compositor-specific CLI capture code.
+    Print repeat=false { screenshot-screen show-pointer=false; }
+    Alt+Print repeat=false { screenshot-window; }
+    Super+Shift+S repeat=false { screenshot; }
+    Super+Shift+Alt+S repeat=false { screenshot; }
+    Super+Shift+C repeat=false { spawn-sh "exec python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/pick-colour.py\""; }
+    Ctrl+Alt+R repeat=false { spawn-sh "exec sh \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/record.sh\""; }
+    Super+Alt+R repeat=false { spawn-sh "exec sh \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/record.sh\" --sound"; }
+
+    XF86MonBrightnessUp allow-when-locked=true { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_brightnessUp" "press"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_brightnessDown" "press"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 10%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%-"; }
+    XF86AudioMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    Super+Shift+M repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    Ctrl+Super+Space repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_mediaToggle" "press"; }
+    Ctrl+Super+Equal repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_mediaNext" "press"; }
+    Ctrl+Super+Minus repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_mediaPrev" "press"; }
+    Ctrl+Super+BackSpace repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_mediaStop" "press"; }
+    XF86AudioPlay allow-when-locked=true repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_mediaToggle" "press"; }
+    XF86AudioPause allow-when-locked=true repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_mediaToggle" "press"; }
+    XF86AudioNext allow-when-locked=true repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_mediaNext" "press"; }
+    XF86AudioPrev allow-when-locked=true repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_mediaPrev" "press"; }
+    XF86AudioStop allow-when-locked=true repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_mediaStop" "press"; }
+
+    Super+V repeat=false { spawn "caelestia" "clipboard"; }
+    Super+Alt+V repeat=false { spawn "caelestia" "clipboard" "-d"; }
+    Super+Period repeat=false { spawn "caelestia" "emoji" "-p"; }
+    Ctrl+Shift+Alt+V repeat=false { spawn-sh "sleep 0.5; cliphist list | head -n 1 | cliphist decode | ydotool type --file -"; }
+}

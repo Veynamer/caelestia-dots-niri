@@ -1,0 +1,23 @@
+input {
+    keyboard {
+        xkb {
+            layout "us"
+            // Personal example: layout "us,ru"; options "grp:alt_shift_toggle";
+        }
+        repeat-delay 250
+        repeat-rate 35
+    }
+    touchpad {
+        tap
+        dwt
+        natural-scroll
+        scroll-factor 0.3
+    }
+    workspace-auto-back-and-forth
+}
+
+gestures {
+    hot-corners {
+        top-left
+    }
+}

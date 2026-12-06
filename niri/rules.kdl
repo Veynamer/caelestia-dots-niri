@@ -1,0 +1,87 @@
+window-rule {
+    geometry-corner-radius 15
+    clip-to-geometry true
+    draw-border-with-background false
+}
+
+// Floating utilities and file dialogs.
+window-rule {
+    match app-id="(?i)^(guifetch|yad|zenity|wev|org.gnome.FileRoller|file-roller|blueman-manager|com.github.GradienceTeam.Gradience|feh|imv|swappy|org.quickshell.*)$"
+    match title="^(File (Operation|Upload)( Progress)?|.* Properties|Rename \".*\")$"
+    open-floating true
+}
+window-rule {
+    match title="^(Select|Open)( a)? (File|Folder)(s)?$"
+    match title="^(Save As|Library)$"
+    match app-id="(?i)gimp" title="^(Save|Export) Image$"
+    match app-id="(?i)blender" title="^Blender File View$"
+    match app-id="^(org.pulseaudio.pavucontrol|com.saivert.pwvucontrol|yad-icon-browser)$"
+    open-floating true
+    default-column-width { proportion 0.6; }
+    default-window-height { proportion 0.7; }
+}
+window-rule {
+    match app-id="^org.gnome.Settings$"
+    open-floating true
+    default-column-width { proportion 0.7; }
+    default-window-height { proportion 0.8; }
+}
+window-rule {
+    match app-id="^(nwg-look|system-config-printer)$"
+    open-floating true
+    default-column-width { proportion 0.5; }
+    default-window-height { proportion 0.6; }
+}
+window-rule {
+    match app-id="(?i)^Bitwarden$"
+    match app-id="nngceckbapebfimnlniiiahkandclblb"
+    match title="^Extension: \\(Bitwarden Password Manager\\) - Bitwarden"
+    open-floating true
+    default-column-width { proportion 0.2; }
+    default-window-height { proportion 0.54; }
+}
+
+window-rule {
+    match title="^Picture(-| )in(-| )[Pp]icture$"
+    open-floating true
+    open-focused false
+    default-column-width { proportion 0.25; }
+    default-window-height { proportion 0.25; }
+    default-floating-position x=20 y=20 relative-to="bottom-right"
+}
+window-rule {
+    match app-id="(?i)^steam$" title="^Friends List$"
+    match app-id="^com-atlauncher-App$" title="^ATLauncher Console$"
+    match app-id="^PandoraLauncher$" title="^Minecraft Game Output$"
+    open-floating true
+}
+window-rule {
+    match app-id="^ueberzugpp_.*"
+    open-floating true
+    open-focused false
+}
+window-rule {
+    match app-id="(?i)^(steam_app_[0-9]+|steam_app_default|gamescope)$"
+    opacity 1.0
+    variable-refresh-rate true
+}
+
+// Open these applications on their named workspaces.
+window-rule {
+    match app-id="^btop$"
+    open-on-workspace "sysmon"
+}
+window-rule {
+    match app-id="(?i)^(feishin|Supersonic|Plexamp|Spotify|Cider|com.github.th-ch.youtube-music|com-maxrave-simpmusic-MainKt)$"
+    open-on-workspace "music"
+}
+window-rule {
+    match app-id="(?i)^(discord|equibop|vesktop|whatsapp|org.telegram.desktop|telegramdesktop)$"
+    open-on-workspace "communication"
+}
+window-rule {
+    match app-id="(?i)^todoist.*$"
+    open-on-workspace "todo"
+}
+
+// Do not change opacity of the shell's layers: they render their own effects.
