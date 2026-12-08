@@ -12,7 +12,7 @@ of the compositor.
 
 ### Native Arch packages
 
-The sibling adapted shell checkout contains `packaging/arch/build.py`, which
+The separate [caelestia-niri-meta](https://github.com/Veynamer/caelestia-niri-meta/blob/main/README.md) repository
 builds `caelestia-shell-niri`, `caelestia-configs-niri` and the `caelestia-niri`
 metapackage. The configs package owns the niri defaults and application templates
 under `/usr/share/caelestia-niri`, portal routing, and the Firefox native host.
@@ -48,7 +48,8 @@ use [niri/config.kdl](niri/config.kdl) as a reference. When upgrading from the o
 packages, select **Niri** instead of **Caelestia (niri)**; pacman removes the old
 package-owned login entry and launcher on upgrade.
 For a native installation, use pacman for updates rather than CLI install/update.
-See `packaging/arch/README.md` in the shell checkout for the full procedure.
+See the meta repository README for locked source versions, local builds, and
+the full installation procedure.
 
 ### Manual or CLI deployment
 
