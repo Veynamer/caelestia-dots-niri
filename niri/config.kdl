@@ -10,7 +10,7 @@ include "theme.kdl"
 include optional=true "../caelestia/niri-theme.kdl"
 include optional=true "../caelestia/niri-user.kdl"
 
-spawn-sh-at-startup "exec sh \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/session.sh\""
+spawn-sh-at-startup "exec sh \"${CAELESTIA_NIRI_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/niri}/scripts/session.sh\""
 
 prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/Screenshot_%Y-%m-%d_%H-%M-%S.png"

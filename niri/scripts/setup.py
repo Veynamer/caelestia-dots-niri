@@ -4,6 +4,7 @@
 import json
 import os
 from pathlib import Path
+import shlex
 
 from theme import atomic_write, update
 
@@ -23,7 +24,12 @@ def main() -> None:
 
     # Compatibility switch in the existing CLI, not a compositor config.
     theme["enableHypr"] = False
-    hook = 'python3 "${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/theme.py"'
+    default_hook = 'python3 "${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/theme.py"'
+    managed = os.environ.get("CAELESTIA_NIRI_DIR")
+    hook = f"python3 {shlex.quote(str(Path(managed) / 'scripts/theme.py'))}" if managed else default_hook
+    if managed and default_hook in old_hook:
+        old_hook = old_hook.replace(default_hook, hook)
+        theme["postHook"] = old_hook
     if hook not in old_hook:
         theme["postHook"] = f"(\n{old_hook}\n)\n{hook}" if old_hook.strip() else hook
 

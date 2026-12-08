@@ -8,7 +8,7 @@ binds {
     Ctrl+Alt+Delete repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "drawers" "toggle" "session"; }
     Ctrl+Alt+C repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_clearNotifs" "press"; }
     Super+L repeat=false { spawn "qs" "-c" "caelestia" "ipc" "call" "lock" "lock"; }
-    Super+Alt+L repeat=false allow-when-locked=true { spawn-sh "exec sh \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/restore-lock.sh\""; }
+    Super+Alt+L repeat=false allow-when-locked=true { spawn-sh "exec sh \"${CAELESTIA_NIRI_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/niri}/scripts/restore-lock.sh\""; }
     Super+Shift+L repeat=false { spawn "systemctl" "suspend-then-hibernate"; }
     Ctrl+Super+Alt+R repeat=false { spawn "caelestia" "shell" "-r" "-d"; }
     Ctrl+Super+Shift+R repeat=false { spawn "caelestia" "shell" "-k"; }
@@ -101,7 +101,7 @@ binds {
     Super+Alt+S repeat=false { move-window-to-workspace "special"; }
     Ctrl+Super+Shift+Up repeat=false { move-window-to-workspace "special"; }
     Ctrl+Super+Shift+Down repeat=false { move-window-to-workspace "1"; }
-    Ctrl+Shift+Escape repeat=false { spawn-sh "exec python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/workspace.py\" sysmon"; }
+    Ctrl+Shift+Escape repeat=false { spawn-sh "exec python3 \"${CAELESTIA_NIRI_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/niri}/scripts/workspace.py\" sysmon"; }
     Super+M repeat=false { focus-workspace "music"; }
     Super+D repeat=false { focus-workspace "communication"; }
     Super+R repeat=false { focus-workspace "todo"; }
@@ -111,9 +111,9 @@ binds {
     Alt+Print repeat=false { screenshot-window; }
     Super+Shift+S repeat=false { screenshot; }
     Super+Shift+Alt+S repeat=false { screenshot; }
-    Super+Shift+C repeat=false { spawn-sh "exec python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/pick-colour.py\""; }
-    Ctrl+Alt+R repeat=false { spawn-sh "exec sh \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/record.sh\""; }
-    Super+Alt+R repeat=false { spawn-sh "exec sh \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/record.sh\" --sound"; }
+    Super+Shift+C repeat=false { spawn-sh "exec python3 \"${CAELESTIA_NIRI_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/niri}/scripts/pick-colour.py\""; }
+    Ctrl+Alt+R repeat=false { spawn-sh "exec sh \"${CAELESTIA_NIRI_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/niri}/scripts/record.sh\""; }
+    Super+Alt+R repeat=false { spawn-sh "exec sh \"${CAELESTIA_NIRI_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/niri}/scripts/record.sh\" --sound"; }
 
     XF86MonBrightnessUp allow-when-locked=true { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_brightnessUp" "press"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "qs" "-c" "caelestia" "ipc" "call" "shortcut_brightnessDown" "press"; }
