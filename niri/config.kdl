@@ -8,6 +8,7 @@ include "rules.kdl"
 include "binds.kdl"
 include "theme.kdl"
 include optional=true "../caelestia/niri-theme.kdl"
+include optional=true "../caelestia/niri-preferences.kdl"
 include optional=true "../caelestia/niri-user.kdl"
 
 spawn-sh-at-startup "exec sh \"${CAELESTIA_NIRI_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/niri}/scripts/session.sh\""
