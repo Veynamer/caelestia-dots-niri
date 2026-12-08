@@ -23,21 +23,30 @@ After installing those packages with pacman, run as the desktop user:
 caelestia-niri-apply --overwrite --init-theme
 ```
 
-This backs up replaced application files and keeps personal shell/niri settings.
-Omit `--overwrite` to keep all existing application configs. Then select
-**Caelestia (niri)** at login. The session uses and validates the existing
-`~/.config/niri/config.kdl` in full, including personal keyboard/output settings
-and includes. It never rewrites this file. Invalid personal configurations stop
-startup with an error rather than silently switching to package defaults.
-Only a fresh installation without that file uses the generated package profile,
-which includes `caelestia/niri-user.kdl` last.
+This backs up replaced application templates and scripts. Existing niri KDL
+files (including `config.kdl`, keyboard and output settings) are always kept,
+even with `--overwrite`; missing defaults are installed into `~/.config/niri`.
+Omit `--overwrite` to keep existing templates/scripts too.
 
-Caelestia starts from a single `spawn-sh-at-startup` entry in niri's config;
-the native launcher delegates compositor lifecycle to stock `niri-session`.
-For an existing personal config, use the startup entry from [niri/config.kdl](niri/config.kdl)
-if Caelestia is not already started there. `CAELESTIA_NIRI_DIR` selects the
-packaged scripts in the native session. Personal configs are not automatically
-extended with theme/bind includes; the packaged config is the reference.
+Select the standard **Niri** entry at login, or run `niri-session` from a TTY.
+The package supplies no separate login entry or compositor launcher. Niri reads
+its normal `$XDG_CONFIG_HOME/niri/config.kdl`; no alternate state-directory
+profile or `NIRI_CONFIG` override is generated.
+
+Caelestia starts from a single `spawn-sh-at-startup` entry in niri's config.
+For an existing personal config, add this entry if it does not already start
+Caelestia:
+
+```kdl
+spawn-sh-at-startup "exec sh \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/session.sh\""
+```
+
+The apply helper validates the niri config without starting/reloading the
+compositor. It prepares theme hooks at apply time; nothing wraps `niri-session`.
+Personal configs are not automatically extended with startup/theme/bind includes;
+use [niri/config.kdl](niri/config.kdl) as a reference. When upgrading from the old
+packages, select **Niri** instead of **Caelestia (niri)**; pacman removes the old
+package-owned login entry and launcher on upgrade.
 For a native installation, use pacman for updates rather than CLI install/update.
 See `packaging/arch/README.md` in the shell checkout for the full procedure.
 

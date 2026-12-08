@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply packaged application dotfiles as the current user, without installing packages."""
+"""Apply packaged dotfiles for the stock niri session, preserving personal KDL."""
 
 import argparse
 from datetime import datetime, timezone
@@ -42,8 +42,8 @@ def copy_file(source: Path, destination: Path, overwrite: bool, backups: Path) -
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--components", help="comma-separated application components; default: enabled manifest components")
-    parser.add_argument("--overwrite", action="store_true", help="back up and replace changed files; default keeps them")
+    parser.add_argument("--components", help="comma-separated components; default: enabled manifest components")
+    parser.add_argument("--overwrite", action="store_true", help="back up and replace changed templates/scripts; existing niri KDL is always kept")
     parser.add_argument("--init-theme", action="store_true", help="initialise the default palette only if no scheme exists")
     args = parser.parse_args()
     if os.geteuid() == 0:
@@ -60,8 +60,6 @@ def main() -> None:
     backups = state / "caelestia/config-backups" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     counts = {"written": 0, "kept": 0, "unchanged": 0}
     for name in manifest.enabled_components:
-        if name == "niri":  # Native session reads package-owned KDL directly.
-            continue
         for entry in manifest.components[name].entries:
             source = dots / entry.expanded_src()
             destinations = entry.expanded_dests()
@@ -70,15 +68,22 @@ def main() -> None:
             for destination in destinations:
                 files = [(p, destination / p.relative_to(source)) for p in source.rglob("*") if p.is_file()] if source.is_dir() else [(source, destination)]
                 for src, dest in files:
-                    result = copy_file(src, dest, args.overwrite, backups)
+                    # The stock session reads ~/.config/niri directly. Install
+                    # missing defaults, but never replace personal compositor
+                    # settings (including keyboard/output includes) on reapply.
+                    personal_kdl = name == "niri" and src.suffix == ".kdl"
+                    result = copy_file(src, dest, args.overwrite and not personal_kdl, backups)
                     counts[result] += 1
                     if result == "kept":
                         print(f"Kept existing file: {dest}")
     subprocess.run([sys.executable, str(dots / "niri/scripts/setup.py")],
                    env=dict(os.environ, CAELESTIA_NIRI_DIR=str(dots / "niri")), check=True)
+    if "niri" in manifest.enabled_components:
+        config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+        subprocess.run(["niri", "validate", "-c", str(config / "niri/config.kdl")], check=True)
     if args.init_theme and not (state / "caelestia/scheme.json").exists():
         subprocess.run(["caelestia", "scheme", "set", "-n", "caelestia"], check=True)
-    print(f"Application configs: {counts}")
+    print(f"Configs: {counts}")
     if backups.exists():
         print(f"Previous versions: {backups}")
 
