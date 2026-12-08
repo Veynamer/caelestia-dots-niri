@@ -10,6 +10,39 @@ of the compositor.
 
 ## Installation
 
+### Native Arch packages
+
+The sibling adapted shell checkout contains `packaging/arch/build.py`, which
+builds `caelestia-shell-niri`, `caelestia-configs-niri` and the `caelestia-niri`
+metapackage. The configs package owns the niri defaults and application templates
+under `/usr/share/caelestia-niri`, portal routing, and the Firefox native host.
+
+After installing those packages with pacman, run as the desktop user:
+
+```sh
+caelestia-niri-apply --overwrite --init-theme
+```
+
+This backs up replaced application files and keeps personal shell/niri settings.
+Omit `--overwrite` to keep all existing application configs. Then select
+**Caelestia (niri)** at login. The session uses and validates the existing
+`~/.config/niri/config.kdl` in full, including personal keyboard/output settings
+and includes. It never rewrites this file. Invalid personal configurations stop
+startup with an error rather than silently switching to package defaults.
+Only a fresh installation without that file uses the generated package profile,
+which includes `caelestia/niri-user.kdl` last.
+
+Caelestia starts from a single `spawn-sh-at-startup` entry in niri's config;
+the native launcher delegates compositor lifecycle to stock `niri-session`.
+For an existing personal config, use the startup entry from [niri/config.kdl](niri/config.kdl)
+if Caelestia is not already started there. `CAELESTIA_NIRI_DIR` selects the
+packaged scripts in the native session. Personal configs are not automatically
+extended with theme/bind includes; the packaged config is the reference.
+For a native installation, use pacman for updates rather than CLI install/update.
+See `packaging/arch/README.md` in the shell checkout for the full procedure.
+
+### Manual or CLI deployment
+
 Install the adapted shell separately. The manifest deliberately does not install
 the upstream `caelestia-shell` package over an existing niri build.
 
@@ -17,7 +50,7 @@ On Arch Linux, install the session dependencies:
 
 ```sh
 sudo pacman -S --needed niri xwayland-satellite xdg-desktop-portal \
-    xdg-desktop-portal-gnome xdg-desktop-portal-gtk python \
+    xdg-desktop-portal-gnome xdg-desktop-portal-gtk python matugen \
     ttf-jetbrains-mono-nerd gnome-keyring polkit-gnome wl-clipboard cliphist fuzzel
 ```
 
@@ -191,6 +224,47 @@ startup is skipped when the programs are absent.
   `$(xdg-user-dir VIDEOS)/Recordings`. Repeat either bind to stop only this
   recording with SIGINT and finish the video container. Capture/encoding
   performance and GPU support still need checking on the machine.
+
+## Wallpaper palette with matugen
+
+Selecting a wallpaper in the adapted shell generates a dynamic Material palette
+using matugen, then applies it through Caelestia's usual `scheme.json` and theme
+pipeline. The niri theme hook updates borders/tab accents; other enabled CLI
+theme backends update application colours. Previews, dark/light mode and Material
+variants use the same generator. Choosing a new wallpaper selects the dynamic
+scheme; named schemes can still be selected separately.
+
+Native package command:
+
+```sh
+caelestia-matugen wallpaper -f /path/to/wallpaper.jpg
+caelestia-matugen scheme set -m dark
+```
+
+For a manual deployment, use
+`python3 ~/.config/niri/scripts/matugen-cli.py wallpaper -f /path/to/wallpaper.jpg`.
+The niri session also puts `niri/scripts/bin/caelestia` first on the shell's PATH.
+An existing terminal session may still resolve `caelestia` to the upstream CLI;
+use the explicit command above in that case.
+
+The adapter uses its own `niri/scripts/matugen.toml` and JSON export, without
+running user matugen templates or replacing `~/.config/matugen/config.toml`.
+Palette caches live under `$XDG_CACHE_HOME/caelestia/schemes/matugen` and are
+separate from upstream CLI caches. Only palette extraction uses a thumbnail;
+the displayed wallpaper and its transitions keep their original quality.
+Random selection skips the upstream Hyprland monitor-size filter.
+
+## Nexus niri preferences
+
+The shell's **Wallpaper & style → Niri preferences** page writes appearance
+settings to `caelestia/niri-preferences.kdl`. This profile includes that file
+before `niri-user.kdl`, preserving the priority of personal overrides. It is
+optional until settings are applied. The separate JSON file stores edited keys
+and the overview wallpaper/blur options; palette regeneration does not touch it.
+Window borders/opacity/rounding, native blur and animation speed reload after
+validation. Native blur requires OpenGL 3.0 or newer; the overview wallpaper's
+optional shell blur is independent. The compositor root config and keyboard
+configuration are retained.
 
 ## Reference
 
