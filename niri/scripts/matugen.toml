@@ -1,0 +1,4 @@
+[config]
+caching = true
+
+[templates]

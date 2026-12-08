@@ -14,6 +14,7 @@ packages = [
     "xdg-desktop-portal-gtk",
     "ttf-jetbrains-mono-nerd",
     "python",
+    "matugen",
 ]
 post_install = [
     'python3 "${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/setup.py" && { test -f "${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/scheme.json" || caelestia scheme set -n caelestia; } && niri validate -c "${XDG_CONFIG_HOME:-$HOME/.config}/niri/config.kdl"',

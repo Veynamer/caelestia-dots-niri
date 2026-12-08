@@ -5,6 +5,9 @@ set -eu
 export XDG_CURRENT_DESKTOP=niri XDG_SESSION_DESKTOP=niri XDG_SESSION_TYPE=wayland
 export QT_QPA_PLATFORMTHEME="${QT_QPA_PLATFORMTHEME:-qtengine}"
 export QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+managed_dir=${CAELESTIA_NIRI_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/niri}
+# The shell and its child CLI processes share the same matugen provider.
+export PATH="$managed_dir/scripts/bin:$PATH"
 unset GDK_BACKEND QT_AUTO_SCREEN_SCALE_FACTOR
 
 if [ -z "${NIRI_SOCKET:-}" ] || [ -z "${WAYLAND_DISPLAY:-}" ]; then
